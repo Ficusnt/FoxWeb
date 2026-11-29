@@ -280,7 +280,7 @@ p { margin: 0 0 0.75rem 0; font-size: 0.95rem; }
 /* ── Wizard steps ── */
 .step-indicator {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 2rem;
   margin-bottom: 2rem;
 }
