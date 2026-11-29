@@ -186,17 +186,19 @@ const [fechaErrors, setFechaErrors] = useState<Set<number>>(new Set())
             const completed = step > n
             const isLast = i === 3
             return (
-              <div key={n} className="step-segment">
-                <div
-                  className={`step-circle ${completed ? "completed" : active ? "active" : ""}`}
-                >
-                  {n}
+              <React.Fragment key={n}>
+                <div className="step-segment">
+                  <div
+                    className={`step-circle ${completed ? "completed" : active ? "active" : ""}`}
+                  >
+                    {n}
+                  </div>
+                  <span className={`step-label ${active ? "text-fox-ink font-semibold" : "text-gray-500"}`}>
+                    {stepLabels[i]}
+                  </span>
                 </div>
-                <span className={`step-label ${active ? "text-fox-ink font-semibold" : "text-gray-500"}`}>
-                  {stepLabels[i]}
-                </span>
-              </div>
-              {!isLast && <div className="step-connector-line" />}
+                {!isLast && <div className="step-connector-line" />}
+              </React.Fragment>
             )
           })}
         </div>
